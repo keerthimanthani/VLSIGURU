@@ -1,0 +1,9 @@
+----MOVING BY SCREEN----
+ctrl+b -- Move back one full screen
+Ctrl+f -- Move to the previous cursor position.
+Ctrl+d -- Move forward 1/2 a screen
+Ctrl+u -- Move back 1/2 a screen
+Ctrl+e -- Move screen down one line(without moving cursor)
+ctrl+y -- Move screen up one line(without movinf cursor)
+ctrl+o -- MOve backward through the jump history
+

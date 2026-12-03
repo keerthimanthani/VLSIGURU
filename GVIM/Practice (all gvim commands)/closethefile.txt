@@ -1,0 +1,7 @@
+How to close the file
+The commands used to quit a file
+:q --quit
+:wq -- save and quit
+:q! -- quit without saving
+:wqa save and quit all
+:qa quit all

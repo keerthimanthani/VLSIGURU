@@ -1,0 +1,115 @@
+Why File Permissions Are Necessary
+1. Security
+
+Protects sensitive files from being read or modified by unauthorized users.
+
+Example:
+
+Your private SSH keys should not be readable by others.
+
+System files like /etc/passwd or /etc/shadow must be restricted.
+
+2. Data Integrity
+
+Prevents accidental or intentional modifications.
+
+Example:
+
+Normal users should not be able to modify /bin/ls or kernel files.
+
+Developers can restrict write access so important code files aren’t overwritten.
+
+3. Controlled Access in Multi-User Systems
+
+Linux is multi-user: multiple people may use the same system at once.
+
+Permissions decide who can read, write, or execute a file.
+
+Example:
+
+A project folder may be shared with a team (group permissions).
+
+Outsiders cannot touch it.
+
+4. Prevent Execution of Malicious Programs
+
+Only executable files with proper permissions can run.
+
+This helps prevent accidental execution of dangerous scripts/programs.
+
+5. Resource Sharing
+
+Permissions allow safe collaboration:
+
+Some files are read-only for everyone.
+
+Some are writable for a specific group.
+
+Others are private for the owner.
+
+Example
+
+Suppose you have a file report.txt:
+
+-rw-r--r-- 1 alice staff  1024 Sep 1 10:00 report.txt
+
+
+Owner (alice) → read/write
+
+Group (staff) → read only
+
+Others → read only
+
+
+
+Alice can edit the file.
+
+Her team can view it.
+
+Outsiders cannot change it.
+
+ File permissions are necessary to secure data, prevent misuse, enable controlled sharing, and protect system stability.
+
+___________________________________________________________
+Why do we need file comparison
+1. Detecting Changes in Files
+
+To see what has been modified between two versions of the same file.
+
+Example: Comparing today’s configuration file with yesterday’s to see what changed.
+
+2. Debugging & Verification
+
+In software development, you often generate output files.
+
+File comparison helps verify if the new output matches the expected output.
+
+Example: Test automation compares actual vs. expected logs.
+
+3. Version Control
+
+Tools like Git internally use file comparison (diff) to track changes.
+
+Helps developers understand what part of the code has been added, removed, or modified.
+
+4. Avoiding Data Duplication
+
+Comparing files ensures you don’t keep multiple identical copies.
+
+Example: Before backing up data, you can compare files to skip duplicates.
+
+5. Merging Work in Teams
+
+If multiple people edit the same file, file comparison shows the differences.
+
+Example: Two engineers edit the same script → compare versions before merging.
+
+6. System Administration
+
+Admins compare config/log files to check:
+
+What changed after updates
+
+If a corrupted file differs from the original
+
+>>We need file comparison to detect differences, verify correctness, manage versions, collaborate safely, and avoid mistakes in a multi-user and multi-version environment.

@@ -1,0 +1,4 @@
+:w -write/save the file
+:wa -write all files
+:w with <filename>
+Note:if you find a[+]sign after the filename, this file is not saved.

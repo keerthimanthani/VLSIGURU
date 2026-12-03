@@ -1,0 +1,330 @@
+			                  GVIM COMMANDS
+			                  -------------
+
+sp /~.vimrc --> .vimrc file will create
+:spl ~/.vimrc --> open the vimrc file
+:w <filename.ext> --> save and create the file name as filename.ext
+:help.txt --> to open the manual
+shift+8 --> to search the text(highlights)
+:nohl --> to remove the hightlight
+
+4 modes
+1.Insert mode --> i,I,A,a
+2.Escape mode --> Esc
+3.Visual mode --> v,V,ctrl+v
+4.Recording mode --> q
+
+                         INSERT MODE COMMANDS
+				         --------------------
+'i' --> insert the text before the cursor
+'I' --> insert text at the beginning of the current line
+'a' --> Append text after the cursor
+'A' --> Append text at the end of the current line.
+'o' --> insert a new line below the current line and start insert mode
+'O' --> insert a new line above the current line and start the insert mode
+'r' --> replace one character under the cursor
+'R' --> replace multiple character, starting at cursor positon
+'s' --> Delete the character under the cursor and insert new text.
+'S' --> Delete the current line and insert new text
+'C' --> Delete to the end of the line after the cursor and insert new text
+'cc' --> Delete the entire line and insert new text
+'cw' --> Delete the word under the cursor and insert new text
+'c$' --> Delete to the end of the line & insert the new text
+Ctrl+p --> pool of words only command used in insert mode.
+ea --> inser text at the end of the word
+J --> merge with line below, separated with a single space
+gj --> merge with line below, with no space between
+. --> repeat last command
+Esc --> exit insert mode
+
+               FILE MANAGEMENT
+			   ---------------
+         create,open,save,close/quit
+
+To open file there are two ways
+1.Vertifical split the window
+:vsp <filename.ext>(.tcl,.txt,.doc,.v,.py)
+2.Horizontal split the window
+:sp <filename.ext>
+
+--> create a desktop file and right click, click on open with, and open with gvim.
+--> open gvim and when you are saving the file give a name to that file.
+
+How to save a file?
+The commands used to save a file
+:w --> write one file
+:wa --> write all files
+:w with<filename>
+Note: if you find a [+] sign after the filename, this file not saved.
+
+How to close/quit the file
+The commands used to quit a file
+:q --> quit
+:wq --> save and quit
+:q! --> quit without saving
+:wqa --> save and quit all
+:qa --> quit all
+
+          COPY AND PASTE
+		  --------------
+
+yy --> Yank(copy) a line
+nyy --> copies 'n' no.of lines
+yw --> Yank (copy) a word
+nyw --> to copy 'n' number of words
+y$ --> Yank (copy) to the end of the line
+y^ -->copy everything left of the cursor.
+ytx --> copy everything between the cursor and a specified character(x)
+yfx --> copy everything between the cursor and a specified character(including that character)
+y0 --> Yank (copy) to the beginning of the line.
+p --> paste after the cursor.
+np --> paste the 'n' number of times
+P --> paste before the cursor 
+yaw --> copy a word with its trailing whitespace
+yiw --> copy a word without its trailing whitespace.
+
+              DELETING
+			  --------
+
+x --> Delete the character under the cursor.
+dw --> Delete a word.
+dd/D --> Delete an entire line.
+#dd --> everything right of the cursor.
+#dd/d#d --> delete multiple lines
+:#,#d --> delete a range of lines
+:%d --> delete all lines
+:$d --> delete from current line to the end of the file
+:g/pattern/d --> delete lines containing a specified pattern
+:g!/pattern/d --> delete lines that don't contain a specified pattern
+:g/^$/d --> delete all blank lines
+d$ --> Delete from the cursor to the end of the line
+d0 --> Delete from the cursor to the beginnig of the line.
+dgg --> Delete from the cursor to the beginnnig of the file
+dG --> Delete from the cursor to the end of the file.
+
+            NAVIGATION(MOVING)
+			------------------
+h --> Move left. ex: 10h-move 10 character left side
+j --> Move down. ex: 10j-move 10 lines down
+k --> Move up. ex: 10k-move 10 lines up
+l --> move right. ex: 10l-move 10 chaacters right side
+l d u r --> shortcut h j k l
+gg --> Go to the beginning of the line
+G --> Go to the end of the file
+0 --> move to the beginnig of the line
+$ --> move to the end of the line
+w/W --> move to the next word
+b/B --> move to the previous word
+e/E --> Move to the end of a word
+^ --> jump to the first (non blank) character of line.
+:# --> move to specified line number(replace # with the line number)
+
+					MOVING BY SCREENS
+					-----------------
+
+ctrl+o --> move to the previous cursor position
+ctrl+i --> move to the next cursor position
+ctrl+f --> move the content of the file in forward
+ctrl+b --> move the content of the file in backward
+Ctrl+d --> move forward 1/2 a screen
+Ctrl+u --> move backward 1/2 a screen
+Ctrl+e --> move screen down one line(without moving cursor)
+Ctrl+y --> move screen up one line(Without moving cursor)
+H --> move to the top of the screen
+M --> move to the middle of the screen
+L --> move to the bottom of the screen
+
+               WINDOW MANAGEMENT
+			   -----------------
+
+:split or :sp --> split the window horizontally.
+:vsplit or :vso --> split the window vertically
+Ctrl+w w --> switch between windows
+Ctrl+w q --> quit the current window
+Ctrl+w s --> Split the window horizontally and switch to the new window
+Ctrl+w v --> Split the window vertically and switch to the new window
+Ctrl+w h --> move to the left window
+Ctrl+w j --> Move to the window below
+Ctrl+w k --> Move to the window above
+Ctrl+w l --> Move to the right window
+
+                 SEARCHING
+				 ---------
+/pattern --> Search for the pattern
+?pattern --> Search backward for pattern
+n --> Repeat the search in the same direction
+N --> Repeat the search in the opposite direction
+:%s/old/new/g --> Replace all occurences of old with new in the entire file
+:s/old/new/g --> Replace all occurences of old with new in the current line
+* search the word
+/ search the word
+:%s/pattern_to_search/pattern_to_replace/g
+:%s/pattern_to_search/pattern_to_replace/gc
+:%s/pattern_to_search/pattern_to_replace
+:line no.s/pattern_to_search/pattern_to_replace/
+:lower_range,upper_ranges/pattern_to_search/g
+:lower_range,upper_ranges/pattern_to_search
+:%s/pattern_to_search/pattern_to_replace/gc
+
+  Replace with Hi (y/n/a/q/^E/^Y )?
+  -------------------------------------------------------
+
+  
+y: Replace this instance and move to the next match
+n: Skip this instance and move to the next match
+a: Replace all remaning matches withour further confirmation
+q: Quit the search and replace operation
+l: Replace this instance and then quit
+^E:(Ctrl+E) --> Scroll the screen up
+^Y:(Ctrl+Y) --> Scroll the screen down
+
+				UNDOING/REDOING
+				---------------
+
+u/:u/:undo --> undo changes made in last entry
+#u --> undo multiple changes
+U --> undo latest changes in line
+Ctrl+r --> redo the last undone entry
+#ctrl+r --> redo multiple changes
+:undolist --> list undo branches
+
+
+     			VISUAL MODE COMMANDS(MARKING)
+				-----------------------------`
+
+v --> Enter visual mode (select text character-wise)
+V --> Enter visual line mode (select entire lines)
+Ctrl+v --> Enter visual block mode (select columns)
+o --> move from one end of the marked text to the other
+aw --> mark a word
+ab --> mark a block with()
+aB --> mark a block with{}
+at --> mark a block with<>
+ib --> mark inner block {}
+iB --> mark inner block{}
+it --> mark inner block<>
+'I' insert to the left of visual block
+'A' insert to the right of visual block
+c --> to change the visual block data
+y --> Yank(copy) the selected text
+d --> Delete the selected text.
+c --> Change(replace) the selected text.
+p --> paste the text after the cursor
+u --> change the marked text to lowercase
+U --> change the marked text to uppercase
+
+              Tabs
+			  ----
+
+:tabnew or :tabe filename --> Open a new tab with file name
+:tabclose --> close the current tab
+:tabnext or :tabn --> switch to the next tab
+:tabprevious or :tabp --> switch to the previous tab
+:tabfirst --> Go to the first tab
+:tablast --> Go to the last tab
+
+			ADVANCED COMMANDS
+			-----------------
+
+Macros
+q{register} --> start recording a macro in to the specified register.
+q --> stop recording the macro
+@{register} - Execute the macro stored in the specified register
+@@ --> Repeat the last executed macro
+Vim Macros(vim recording)
+In command mode it works
+
+qa --> record macro a
+q --> stop recording macro
+@a --> run macro a
+@@ --> run last macro again
+
+				COLOR SCHEMES
+				-------------
+
+:colorscheme[colorscheme_name] --> change to specified scheme
+:colorscheme[space]+Ctrl+d --> list available Vim color scheme
+
+
+				MARKS AND JUMPS
+				---------------
+
+m[a-z] --> marking text using character mode [from a toz]
+
+m[a-z] --> marking lines using line mode [from a toz]
+`a --> jump to position marked a
+`y`a --> yank text to position marked a
+`. --> jump to last change in file
+`" --> jump to last edit in file
+`0 --> jump to position where Vim was last existed
+`` --> jump to last jump
+:marks --> list all marks
+:jumps --> list all jumps
+:changes --> list all changes
+g. --> move to next instance in change list
+g: --> move to previous instance in change list
+
+
+				MULTIPLE FILES
+				--------------
+:e file_name --> open a file in a new buffer
+:bn --> move to next buffer
+:bd --> close buffer
+:b# --> move to the specified buffer(by number)
+:b file_name --> move to the specified buffer(by name)
+:ls --> list all buffer
+:sp file_name --> open a file in a new buffer and split viewpoint horizontally
+:vsp file_name --> open a file in a new buffer and split viewpoint vertically
+:vert ba --> edit all files as vertical viewports
+:tab ba --> edit all buffers as tabs
+gt --> move to nexttab
+gT --> move to previous tab
+Ctrl+ws --> split viewport horizontally
+Ctrl+wv --> split viewport vertically
+Ctrl+ww --> switch viewports
+Ctrl+wq --> quit a viewport
+Ctrl+wx --> exchange current viewport with next one
+Ctrl+= --> make all viewports equal height and width
+
+Add comments to all uneven lines
+--> ctrl+v
+--> shift+i
+-->#
+-->Esc
+
+Add ; at end of the line
+--> ctrl+v
+--> shift + $
+--> shift + a
+--> ;
+--> Esc
+
+To add underscore to all lines(shortcut)
+--> q and variable(a or w)
+--> i
+--> add underscore in place of space for first line
+--> Esc
+--> q quit the recording
+--> shift @ variable
+--> or 4 shift @ variable 
+--> it will apply to all lines.
+
+
+set number
+set hlsearch
+set incsearch
+set showmode
+set autoindent
+set tabstop=4
+set tabpagemax=100
+set nocompatible
+set backspace=indent,eol,start
+set guifont:Consolas:h17
+syntax on
+hi Search guibg=yellow guifg=black
+
+
+
+--> add underscore in place of space for first line
+--> add underscore in place of space for first line
+--> add underscore in place of space for first line
